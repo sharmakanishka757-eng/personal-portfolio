@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanishka Sharma | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;700;900&family=JetBrains+Mono:wght=400;700&display=swap');
+
+        /* Smooth Global Scrolling Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* True hollow text stroke style matching layout frames */
+        .text-stroke-hollow {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Monospace terminal cursor blink styling */
+        @keyframes custom-cursor-blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .animate-cursor::after {
+            content: '';
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background-color: #ff6b00;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: custom-cursor-blink 0.9s infinite;
+        }
+
+        /* Continuous Infinite Skill Marquee Track Animation */
+        @keyframes infinite-marquee {
+            0 {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: infinite-marquee 22s linear infinite;
+        }
+
+        /* Dynamic Mouse Tracking Card Glow Engine Styles */
+        .glow-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(7, 9, 18, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(24, 24, 27, 0.8);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+        }
+
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(800px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+                    rgba(255, 115, 0, 0.06),
+                    transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .glow-card:hover {
+            background: rgba(7, 9, 18, 0.8);
+            border-color: rgba(255, 115, 0, 0.35);
+            box-shadow: 0 10px 30px -15px rgba(255, 115, 0, 0.15);
+        }
+
+        .glow-card>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Custom Override to ensure smooth reveal exits on upscroll */
+        [data-aos] {
+            pointer-events: none;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos].aos-animate {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#05060e] text-zinc-100 min-h-screen flex flex-col justify-between overflow-x-hidden relative selection:bg-orange-500 selection:text-black">
+
+    <div class="fixed inset-0 w-full h-full overflow-hidden z-0 pointer-events-none select-none opacity-[0.28]">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover">
+            <source src="{{ url_for('static', filename='background.mp4') }}" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#05060e] via-transparent to-[#05060e]"></div>
+    </div>
+
+    <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.045)_0%,rgba(5,6,14,0)_70%)] pointer-events-none z-10">
+    </div>
+    <div
+        class="absolute top-[30%] left-[25%] w-[700px] h-[700px] bg-[radial-gradient(circle_at_center,rgba(120,119,198,0.04)_0%,rgba(5,6,14,0)_60%)] pointer-events-none z-10">
+    </div>
+    <div
+        class="absolute top-[65%] right-[10%] w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.025)_0%,rgba(5,6,14,0)_60%)] pointer-events-none z-10">
+    </div>
+
+    <div
+        class="w-full max-w-[1200px] mx-auto px-6 md:px-16 pt-10 pb-20 flex flex-col justify-between min-h-screen relative z-20">
+
+        <header class="w-full flex justify-start items-center" data-aos="fade-down" data-aos-duration="1000">
+            <div class="font-mono text-xs md:text-sm tracking-widest text-zinc-500 select-none">
+            </div>
+        </header>
+
+        <main class="w-full my-auto py-16 flex flex-col items-start justify-center">
+
+            <div class="flex items-center gap-2 mb-5 font-mono text-[10px] md:text-xs tracking-[0.35em] text-orange-500 font-bold uppercase select-none"
+                data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/80"></span>
+                <span id="dynamic-tag" class="animate-cursor">PYTHON DEVELOPER</span>
+            </div>
+
+            <div class="relative select-none" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="400">
+                <h1
+                    class="text-6xl md:text-[92px] font-black tracking-tight uppercase leading-[0.82] text-white flex flex-col">
+                    <span>Kanishka</span>
+                    <span class="text-stroke-hollow tracking-tight flex items-baseline">
+                        Sharma<span
+                            class="inline-block w-3 h-3 md:w-5 md:h-5 bg-[#ff7300] ml-2 md:ml-4 shadow-[0_0_15px_#ff7300]"></span>
+                    </span>
+                </h1>
+            </div>
+
+            <p class="mt-8 text-zinc-400 text-sm md:text-lg max-w-[640px] font-normal leading-relaxed tracking-wide"
+                data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                Computer Science student at <span class="text-white font-bold">Government Women Engineering
+                    College</span> building solutions using
+                <span class="text-white font-bold">Python</span>,
+                <span class="text-white font-bold">AI Automation</span> &
+                <span class="text-white font-bold">Machine Learning Fundamentals</span>.
+                Gaining practical experience by developing intelligent web solutions and automation systems.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-4 items-center w-full" data-aos="fade-up" data-aos-duration="1000"
+                data-aos-delay="800">
+                <a href="#projects"
+                    class="bg-[#ff7300] hover:bg-orange-600 text-white text-xs font-mono font-bold uppercase tracking-widest px-7 py-4 rounded flex items-center gap-3 transition-all duration-300 shadow-[0_4px_20px_rgba(255,115,0,0.15)] hover:shadow-[0_4px_25px_rgba(255,115,0,0.4)] group transform hover:-translate-y-0.5">
+                    <span class="text-[9px] transform group-hover:translate-x-1 transition-transform">▶</span> Explore
+                    My Work
+                </a>
+                <a href="#contact"
+                    class="border border-zinc-800/80 bg-zinc-900/10 hover:border-orange-500/50 hover:text-white text-zinc-300 text-xs font-mono font-bold uppercase tracking-widest px-7 py-4 rounded transition-all duration-300 transform hover:-translate-y-0.5">
+                    Let's Talk
+                </a>
+            </div>
+
+        </main>
+
+        <footer class="w-full mt-auto" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="900">
+            <div
+                class="w-full bg-[#0a0c16]/50 border border-zinc-900/90 rounded-xl p-5 flex items-center gap-4 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.3)]">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.7)] animate-pulse">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-zinc-200 tracking-wide">Python & AI Intern</span>
+                    <span class="text-[10px] font-mono tracking-widest text-zinc-500 uppercase mt-0.5">
+                        Active Industry Experience • Python Automation • AI Fundamentals • Intelligent Systems
+                    </span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <section class="w-full border-t border-zinc-900 bg-[#04050b]/20 relative z-20 pb-28">
+
+        <div
+            class="w-full py-4 bg-[#06070d]/60 backdrop-blur-sm border-b border-zinc-900/60 overflow-hidden select-none">
+            <div
+                class="animate-marquee-track text-[10px] md:text-xs font-mono tracking-[0.3em] text-zinc-600 uppercase items-center">
+                <span class="mx-4 text-zinc-500">PYTHON</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">ARTIFICIAL INTELLIGENCE</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">MACHINE LEARNING</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">DATA STRUCTURES</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4 text-zinc-500">PYTHON</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">ARTIFICIAL INTELLIGENCE</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">MACHINE LEARNING</span> <span class="text-orange-500/80">/</span>
+                <span class="mx-4">DATA STRUCTURES</span> <span class="text-orange-500/80">/</span>
+            </div>
+        </div>
+
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16 pt-20">
+
+            <div class="flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-right" data-aos-duration="800">
+                <span class="text-orange-500 font-bold">—— ——</span> 01 <span class="text-orange-500 font-bold">—</span>
+                About Me
+            </div>
+
+            <h2 class="text-4xl md:text-[54px] font-black text-white tracking-tight uppercase leading-[1.1] max-w-4xl"
+                data-aos="fade-up" data-aos-duration="1000">
+                The Person <span class="text-stroke-hollow font-black">Behind</span> the Code
+            </h2>
+
+            <div class="w-12 h-[1px] bg-zinc-800 my-8" data-aos="width-expand" data-aos-duration="600"></div>
+
+            <div class="flex flex-col gap-8 text-zinc-400 text-sm md:text-base max-w-[760px] font-normal leading-relaxed tracking-wide"
+                data-aos="fade-up" data-aos-duration="1000">
+                <p>
+                    I'm <span class="text-white font-bold">Kanishka Sharma</span>, a B.Tech Computer Science student at
+                    <span class="text-white font-bold">Government Women Engineering College, Ajmer</span> graduating in
+                    2027. I am passionate about developing software systems, participating in engineering challenges,
+                    and building automated products.
+                </p>
+                <p>
+                    My active internship focuses directly on <span class="text-white font-bold">Python & AI
+                        Development</span>, where I take core data concepts and theoretical knowledge and translate them
+                    into functional scripts and automation workflows.
+                </p>
+                <p>
+                    I love creating systems that are <span class="text-white font-bold">smart, efficient, and
+                        purposeful</span>. From building smart resource optimization software prototypes to implementing
+                    automation scripts—if there's a problem worth streamlining, I'm ready to engineer a solution.
+                </p>
+            </div>
+
+            <div class="w-full max-w-4xl mt-14 bg-zinc-900/30 border border-zinc-900/60 backdrop-blur-md rounded-xl p-6 md:p-8 flex items-center gap-4"
+                data-aos="zoom-in-up" data-aos-duration="1000">
+                <span class="text-orange-500 font-mono text-xl select-none">“</span>
+                <p class="text-zinc-300 italic text-sm md:text-base font-medium tracking-wide">
+                    I don't wait for the future — I build it, one intelligent program at a time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full max-w-4xl mt-8">
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col justify-center" data-aos="fade-up"
+                    data-aos-duration="800" data-aos-delay="100">
+                    <span
+                        class="text-3xl md:text-[40px] font-black text-orange-500 tracking-tight leading-none">850+</span>
+                    <span class="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-3">Teams
+                        Competed</span>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col justify-center" data-aos="fade-up"
+                    data-aos-duration="800" data-aos-delay="200">
+                    <span class="text-3xl md:text-[40px] font-black text-white tracking-tight leading-none">Top
+                        30</span>
+                    <span class="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-3">National
+                        Rank</span>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col justify-center" data-aos="fade-up"
+                    data-aos-duration="800" data-aos-delay="300">
+                    <span class="text-3xl md:text-[40px] font-black text-white tracking-tight leading-none">3.5%</span>
+                    <span class="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-3">Finalist
+                        Percentile</span>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col justify-center" data-aos="fade-up"
+                    data-aos-duration="800" data-aos-delay="400">
+                    <span class="text-3xl md:text-[40px] font-black text-white tracking-tight leading-none">2027</span>
+                    <span
+                        class="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-3">Graduation
+                        Year</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="w-full bg-[#030408]/40 border-t border-zinc-900/50 relative z-20 py-24">
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16">
+
+            <div class="flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-right" data-aos-duration="800">
+                <span class="text-orange-500 font-bold">—— ——</span> 02 <span class="text-orange-500 font-bold">—</span>
+                Skills
+            </div>
+
+            <h2 class="text-4xl md:text-[54px] font-black text-white tracking-tight uppercase leading-none"
+                data-aos="fade-up" data-aos-duration="1000">
+                My <span class="text-stroke-hollow font-black">Tech</span> Arsenal
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14 max-w-4xl">
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 font-bold">
+                            ⚡
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">Programming Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-orange-400 hover:border-orange-500/30 transition-colors duration-200">Python</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-orange-400 hover:border-orange-500/30 transition-colors duration-200">Java</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-orange-400 hover:border-orange-500/30 transition-colors duration-200">C</span>
+                    </div>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="200">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-500 font-bold">
+                            🧠
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">Web Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-pink-400 hover:border-pink-500/30 transition-colors duration-200">Flask</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-pink-400 hover:border-pink-500/30 transition-colors duration-200">Tailwind
+                            CSS</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-pink-400 hover:border-pink-500/30 transition-colors duration-200">Responsive
+                            Design</span>
+                    </div>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="300">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-500 font-bold">
+                            🏛️
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">CS Core</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-indigo-400 hover:border-indigo-500/30 transition-colors duration-200">Data
+                            Structures</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-indigo-400 hover:border-indigo-500/30 transition-colors duration-200">Algorithms</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-indigo-400 hover:border-indigo-500/30 transition-colors duration-200">Problem
+                            Solving</span>
+                    </div>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col" data-aos="fade-up" data-aos-duration="800"
+                    data-aos-delay="400">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-500 font-bold">
+                            🔧
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-teal-400 hover:border-teal-500/30 transition-colors duration-200">VS
+                            Code</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-teal-400 hover:border-teal-500/30 transition-colors duration-200">Git
+                            / GitHub</span>
+                    </div>
+                </div>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col md:col-span-2" data-aos="fade-up"
+                    data-aos-duration="800" data-aos-delay="500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 font-bold">
+                            ☀️
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">Soft Skills</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors duration-200">Team
+                            Collaboration</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors duration-200">Fast
+                            Technical Adaptation</span>
+                        <span
+                            class="px-3 py-1.5 bg-[#0c0f1d] border border-zinc-800/80 rounded font-mono text-xs text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/30 transition-colors duration-200">Analytical
+                            Leadership</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="w-full bg-[#05060e]/50 border-t border-zinc-900/50 relative z-20 py-24">
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16">
+
+            <div class="flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-right" data-aos-duration="800">
+                <span class="text-orange-500 font-bold">—— ——</span> 03 <span class="text-orange-500 font-bold">—</span>
+                Projects
+            </div>
+
+            <h2 class="text-4xl md:text-[54px] font-black text-white tracking-tight uppercase leading-none"
+                data-aos="fade-up" data-aos-duration="1000">
+                Things I've <span class="text-stroke-hollow font-black">Shipped</span>
+            </h2>
+
+            <div class="flex flex-col gap-6 mt-14 max-w-4xl">
+
+                <!-- Interactive Smart Water Management Project Block Container -->
+                <a href="https://github.com/sharmakanishka757-eng/Smart-Water-Management-System.git" target="_blank"
+                    rel="noopener noreferrer"
+                    class="glow-card block rounded-xl p-6 md:p-8 bg-[#0c0f1d]/50 border border-zinc-800/80 hover:border-orange-500/30 transition-all duration-300 group transform hover:-translate-y-1"
+                    data-aos="fade-up" data-aos-duration="800">
+
+                    <!-- Top Meta Row: Label and Featured Badge -->
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="font-mono text-[10px] md:text-xs tracking-wider text-zinc-500 uppercase">
+                            PROJECT_01 — HARDWARE + SOFTWARE INTEGRATION
+                        </div>
+                        <span
+                            class="text-[9px] font-mono font-bold tracking-widest text-orange-500 border border-orange-500/20 bg-orange-500/5 px-2.5 py-1 rounded uppercase select-none">
+                            FEATURED
+                        </span>
+                    </div>
+
+                    <!-- Title Heading Element -->
+                    <h3
+                        class="text-xl md:text-2xl font-black text-white tracking-wide uppercase group-hover:text-orange-400 transition-colors duration-300">
+                        SMART WATER MANAGEMENT SYSTEM
+                    </h3>
+
+                    <!-- Project Context Narrative -->
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed tracking-wide mt-4 mb-6">
+                        Designed an automated prototype designed to track and optimize residential water resource
+                        pipelines. Built computational logic loops using dynamic input streams to drive automated valve
+                        components and logic networks, providing real-time alerts for system leak anomalies.
+                    </p>
+
+                    <!-- Bottom Technology Tags Matrix -->
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Automation
+                            Logic</span>
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Control
+                            Systems</span>
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Real-time
+                            Ingestion</span>
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Sustainability
+                            Engineering</span>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/posts/kanishka-sharma-a18753296_sustainovation2025-cleanwater-teamhelix-activity-7366414084960870401-oL8B?utm_source=share&utm_medium=member_android&rcm=ACoAAEeoYvQB_z7aRq9MutkihLWOjn2Kf-o_VYQ"
+                    target="_blank" rel="noopener noreferrer"
+                    class="glow-card block rounded-xl p-6 md:p-8 bg-[#0c0f1d]/50 border border-zinc-800/80 hover:border-orange-500/30 transition-all duration-300 group transform hover:-translate-y-1"
+                    data-aos="fade-up" data-aos-duration="800">
+
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="font-mono text-[10px] md:text-xs tracking-wider text-zinc-500 uppercase">
+                            PROJECT_02 — COMPETITIVE HACKATHON PRODUCT
+                        </div>
+                        <span
+                            class="text-zinc-500 group-hover:text-orange-500 transition-colors duration-300 text-xs font-mono">
+                            View Achievement ↗
+                        </span>
+                    </div>
+
+                    <h3
+                        class="text-xl md:text-2xl font-black text-white tracking-wide uppercase group-hover:text-orange-400 transition-colors duration-300">
+                        SUSTAINOVATION ENGINEERING APPLICATION
+                    </h3>
+
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed tracking-wide mt-4 mb-6">
+                        Co-developed a high-efficiency prototype targeting modern environmental sustainability criteria.
+                        Successfully qualified out of 850+ technical teams across the country, securing a spot in the
+                        Top 30 National Finalist round.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Rapid
+                            Prototyping</span>
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">System
+                            Scaling</span>
+                        <span
+                            class="px-3 py-1 bg-zinc-900/40 border border-zinc-800/50 rounded font-mono text-xs text-emerald-500/90">Top
+                            3.5% Finalist</span>
+                    </div>
+                </a>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex flex-col relative group transition-all"
+                    data-aos="fade-up" data-aos-duration="1000">
+                    <div class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">
+                        Project_03 — AI / Python Core
+                    </div>
+                    <h3
+                        class="text-xl md:text-2xl font-black text-white uppercase tracking-tight mt-3 group-hover:text-orange-400 transition-colors">
+                        Python & AI Internship Tasks
+                    </h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed tracking-wide mt-4 max-w-3xl">
+                        Developing automated computation scripts and testing programmatic tool logic for dynamic system
+                        environments throughout the course of the AI technical internship.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-8">
+                        <span
+                            class="px-3 py-1 bg-[#0a0d1a] border border-zinc-900 rounded font-mono text-[11px] text-emerald-500/90 font-medium">Python
+                            3</span>
+                        <span
+                            class="px-3 py-1 bg-[#0a0d1a] border border-zinc-900 rounded font-mono text-[11px] text-emerald-500/90 font-medium">Scripting
+                            Logic</span>
+                        <span
+                            class="px-3 py-1 bg-[#0a0d1a] border border-zinc-900 rounded font-mono text-[11px] text-emerald-500/90 font-medium">Active
+                            Deployment</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="w-full bg-[#030408]/40 border-t border-zinc-900/50 relative z-20 py-24">
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16">
+
+            <div class="flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-right" data-aos-duration="800">
+                <span class="text-orange-500 font-bold">—— ——</span> 04 <span class="text-orange-500 font-bold">—</span>
+                Achievements
+            </div>
+
+            <h2 class="text-4xl md:text-[54px] font-black text-white tracking-tight uppercase leading-none"
+                data-aos="fade-up" data-aos-duration="1000">
+                Wins & <span class="text-stroke-hollow font-black">Recognition</span>
+            </h2>
+
+            <div class="flex flex-col gap-5 mt-14 max-w-4xl">
+
+                <!-- Interactive Sustainovation National Finalist Block -->
+                <a href="https://www.linkedin.com/posts/kanishka-sharma-a18753296_sustainovation2025-sustainability-innovation-activity-7371199392646742016-q8p0?utm_source=share&utm_medium=member_android&rcm=ACoAAEeoYvQB_z7aRq9MutkihLWOjn2Kf-o_VYQ"
+                    target="_blank" rel="noopener noreferrer"
+                    class="glow-card block p-6 rounded-xl bg-[#0c0f1d]/50 border border-zinc-800/80 hover:border-orange-500/30 transition-all duration-300 group transform hover:-translate-y-1"
+                    data-aos="fade-up" data-aos-duration="1000">
+
+                    <div class="flex justify-between items-center mb-4">
+                        <!-- Hackathon/Trophy Icon -->
+                        <div
+                            class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 text-xl group-hover:scale-110 transition-transform duration-300">
+                            🏆
+                        </div>
+                        <!-- Link Indicator -->
+                        <span
+                            class="text-zinc-500 group-hover:text-orange-500 transition-colors duration-300 text-xs font-mono">
+                            View Achievement ↗
+                        </span>
+                    </div>
+
+                    <!-- Title and Content -->
+                    <h4 class="text-lg font-bold text-white group-hover:text-orange-400 transition-colors duration-300">
+                        Sustainovation National Finalist
+                    </h4>
+                    <p class="text-zinc-400 text-xs font-mono mt-1.5 leading-relaxed">
+                        Qualified for the Top 30 National Finals out of over 850 teams across the country. Click
+                        anywhere to view the official project showcase and event announcement on LinkedIn.
+                    </p>
+                </a>
+
+                <!-- Interactive 30 Days Python with AI Certificate Block -->
+                <a href="https://www.linkedin.com/posts/kanishka-sharma-a18753296_python-ai-machinelearning-activity-7318193214568493056-tU3g?utm_source=share&utm_medium=member_android&rcm=ACoAAEeoYvQB_z7aRq9MutkihLWOjn2Kf-o_VYQ"
+                    target="_blank" rel="noopener noreferrer"
+                    class="glow-card block p-6 rounded-xl bg-[#0c0f1d]/50 border border-zinc-800/80 hover:border-orange-500/30 transition-all duration-300 group transform hover:-translate-y-1"
+                    data-aos="fade-up" data-aos-duration="1000">
+
+                    <div class="flex justify-between items-center mb-4">
+                        <!-- Certificate Document Icon -->
+                        <div
+                            class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500 text-xl group-hover:scale-110 transition-transform duration-300">
+                            📜
+                        </div>
+                        <!-- Link Indicator -->
+                        <span
+                            class="text-zinc-500 group-hover:text-orange-500 transition-colors duration-300 text-xs font-mono">
+                            Verify Post ↗
+                        </span>
+                    </div>
+
+                    <!-- Title and Content -->
+                    <h4 class="text-lg font-bold text-white group-hover:text-orange-400 transition-colors duration-300">
+                        30 Days Python with AI Certification
+                    </h4>
+                    <p class="text-zinc-400 text-xs font-mono mt-1.5 leading-relaxed">
+                        Successfully completed and verified program. Click anywhere to view the original credential
+                        details, milestones, and project repository milestones on LinkedIn.
+                    </p>
+                </a>
+
+                <div class="glow-card rounded-xl p-6 md:p-8 flex items-start gap-5 md:gap-6 group transition-all duration-200"
+                    data-aos="fade-up" data-aos-duration="800">
+                    <div
+                        class="w-12 h-12 rounded-full bg-zinc-900/80 border border-zinc-800/50 flex items-center justify-center shrink-0 select-none text-xl group-hover:border-orange-500/40 transition-colors">
+                        💼
+                    </div>
+                    <div class="flex flex-col items-start">
+                        <h3
+                            class="text-lg md:text-xl font-bold text-white tracking-wide uppercase group-hover:text-orange-400 transition-colors">
+                            Active Artificial Intelligence Internship
+                        </h3>
+                        <p class="text-zinc-400 text-sm md:text-base leading-relaxed tracking-wide mt-2">
+                            Applying computational algorithms, configuring Flask web routing systems, and tuning
+                            frontend automation assets for production tasks.
+                        </p>
+                        <span
+                            class="mt-4 font-mono text-[9px] font-bold tracking-widest text-[#ff7300] border border-orange-500/20 bg-orange-500/5 px-3 py-1 rounded uppercase select-none">
+                            Technical Track
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="w-full bg-[#05060e]/50 border-t border-zinc-900/50 relative z-20 py-24">
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16">
+
+            <div class="flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-right" data-aos-duration="800">
+                <span class="text-orange-500 font-bold">—— ——</span> 05 <span class="text-orange-500 font-bold">—</span>
+                Education
+            </div>
+
+            <h2 class="text-4xl md:text-[54px] font-black text-white tracking-tight uppercase leading-none mb-16"
+                data-aos="fade-up" data-aos-duration="1000">
+                The Academic <span class="text-stroke-hollow font-black">Path</span>
+            </h2>
+
+            <div
+                class="relative border-l border-zinc-800/80 ml-4 md:ml-32 pl-8 md:pl-12 flex flex-col gap-14 max-w-3xl">
+
+                <div class="relative flex flex-col items-start" data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#05060e] border-2 border-orange-500 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div>
+                    </div>
+                    <div
+                        class="md:absolute md:-left-[200px] md:w-[150px] md:text-right top-1 font-mono text-xs font-bold tracking-wider text-orange-500/80 mb-2 md:mb-0">
+                        2023 — 2027 (Expected)
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-black text-white uppercase tracking-tight">
+                        Government Women Engineering College
+                    </h3>
+                    <span class="text-zinc-400 font-medium text-xs md:text-sm mt-1">
+                        B.Tech in Computer Science & Engineering — Ajmer, Rajasthan
+                    </span>
+                    <span
+                        class="mt-3 font-mono text-[9px] font-bold tracking-widest text-emerald-400 bg-emerald-500/5 border border-emerald-500/20 px-2.5 py-1 rounded uppercase select-none">
+                        Active CSE Undergraduate undergraduate
+                    </span>
+                </div>
+
+                <div class="relative flex flex-col items-start" data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#05060e] border-2 border-zinc-800 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+                    </div>
+                    <div
+                        class="md:absolute md:-left-[200px] md:w-[150px] md:text-right top-1 font-mono text-xs font-bold tracking-wider text-zinc-500 mb-2 md:mb-0">
+                        Completed March 2023
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-black text-white/90 uppercase tracking-tight">
+                        Bright India Public School
+                    </h3>
+                    <span class="text-zinc-500 font-medium text-xs md:text-sm mt-1">
+                        Higher Secondary Certificate — Class XII — Ajmer, Rajasthan
+                    </span>
+                </div>
+
+                <div class="relative flex flex-col items-start" data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute -left-[41px] md:-left-[57px] top-1 w-4 h-4 rounded-full bg-[#05060e] border-2 border-zinc-800 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-zinc-800"></div>
+                    </div>
+                    <div
+                        class="md:absolute md:-left-[200px] md:w-[150px] md:text-right top-1 font-mono text-xs font-bold tracking-wider text-zinc-500 mb-2 md:mb-0">
+                        Completed March 2021
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-black text-white/90 uppercase tracking-tight">
+                        Queen Mary's Girls School
+                    </h3>
+                    <span class="text-zinc-500 font-medium text-xs md:text-sm mt-1">
+                        Secondary School Certificate — Class X — Ajmer, Rajasthan
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact"
+        class="w-full bg-[#030408]/60 backdrop-blur-md border-t border-zinc-900/50 relative z-20 py-24 text-center">
+        <div class="w-full max-w-[1200px] mx-auto px-6 md:px-16">
+
+            <div class="flex justify-center items-center gap-3 font-mono text-[10px] md:text-xs tracking-[0.4em] text-zinc-500 uppercase mb-6 select-none"
+                data-aos="fade-up">
+                <span class="text-orange-500 font-bold">——</span> 06 — CONTACT <span
+                    class="text-orange-500 font-bold">—</span>
+            </div>
+
+            <h2 class="text-5xl md:text-[76px] font-black text-white tracking-tight uppercase leading-[1.05] mb-8"
+                data-aos="fade-up" data-aos-duration="1000">
+                Let's <span class="text-stroke-hollow font-black">Build</span><br>Together<span
+                    class="text-orange-500">.</span>
+            </h2>
+
+            <div class="w-12 h-[1px] bg-zinc-800 mx-auto my-8" data-aos="zoom-in"></div>
+
+            <p class="text-zinc-400 text-sm md:text-lg max-w-[640px] mx-auto font-normal leading-relaxed tracking-wide mb-14"
+                data-aos="fade-up" data-aos-duration="1000">
+                I'm open to artificial intelligence internships, technical collaborations, development hackathons, and
+                software projects. Drop me a message below.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto mb-20" data-aos="fade-up"
+                data-aos-duration="1200">
+                <a href="mailto:kanishkasharma1405@gmail.com"
+                    class="inline-flex items-center gap-3 border border-zinc-800 bg-[#070912]/40 hover:border-orange-500 hover:bg-zinc-900/30 text-zinc-200 text-xs font-mono font-bold uppercase tracking-widest px-8 py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 group hover:shadow-[0_10px_20px_rgba(255,115,0,0.1)]">
+                    <svg class="w-4 h-4 text-zinc-500 group-hover:text-orange-500 transition-colors" fill="none"
+                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L22 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                    Email Me
+                </a>
+                <a href="https://linkedin.com/in/kanishka-sharma-13b0a2283" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 border border-zinc-800 bg-[#070912]/40 hover:border-orange-500 hover:bg-zinc-900/30 text-zinc-200 text-xs font-mono font-bold uppercase tracking-widest px-8 py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 group hover:shadow-[0_10px_20px_rgba(255,115,0,0.1)]">
+                    <svg class="w-4 h-4 text-zinc-500 group-hover:text-orange-500 transition-colors" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.8v8.37h2.8v-4.67c0-.25.015-.51.09-.69.2-.5.64-1 1.39-1 1 0 1.39.75 1.39 1.86v4.52h2.71M6.5 8.37a1.37 1.37 0 1 0 0-2.75 1.37 1.37 0 0 0 0 2.75M8 18.5V10.13H5.2V18.5H8z" />
+                    </svg>
+                    LinkedIn
+                </a>
+            </div>
+
+            <div class="w-full border-t border-zinc-900/60 pt-10 font-mono text-[11px] tracking-wider text-zinc-600">
+                Designed & built by <span class="text-orange-500/90 font-bold">Kanishka Sharma</span> — Ajmer, Rajasthan
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // 1. Initialize Scroll Animations Library (AOS)
+        AOS.init({
+            duration: 900,
+            once: false,
+            mirror: true,
+            offset: 70
+        });
+
+        // 2. Interactive Card Tracking Glow Handler Script
+        const targetCards = document.querySelectorAll(".glow-card");
+        targetCards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const cardRect = card.getBoundingClientRect();
+                const xCoord = e.clientX - cardRect.left;
+                const yCoord = e.clientY - cardRect.top;
+
+                card.style.setProperty("--mouse-x", `${xCoord}px`);
+                card.style.setProperty("--mouse-y", `${yCoord}px`);
+            });
+        });
+
+        // 3. Dynamic Typing Automation Script
+        const phrases = [
+            "PYTHON DEVELOPER",
+            "ENGINEERING STUDENT",
+            "AI ENTHUSIAST",
+            "AUTOMATION ENGINEER"
+        ];
+
+        let targetIndex = 0;
+        let characterIndex = 0;
+        let stateDeleting = false;
+        const tagElement = document.getElementById("dynamic-tag");
+
+        function processTypingCycle() {
+            const currentText = phrases[targetIndex];
+
+            if (stateDeleting) {
+                tagElement.textContent = currentText.substring(0, characterIndex - 1);
+                characterIndex--;
+            } else {
+                tagElement.textContent = currentText.substring(0, characterIndex + 1);
+                characterIndex++;
+            }
+
+            let operationalDelay = stateDeleting ? 45 : 95;
+
+            if (!stateDeleting && characterIndex === currentText.length) {
+                operationalDelay = 1800;
+                stateDeleting = true;
+            } else if (stateDeleting && characterIndex === 0) {
+                stateDeleting = false;
+                targetIndex = (targetIndex + 1) % phrases.length;
+                operationalDelay = 350;
+            }
+
+            setTimeout(processTypingCycle, operationalDelay);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(processTypingCycle, 500);
+        });
+    </script>
+</body>
+
+</html>
