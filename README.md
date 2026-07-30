@@ -6,13 +6,6 @@ The site is fully optimized for speed, accessible across all modern viewports, a
 
 ---
 
-## 🚀 Live Demonstration
-
-You can interact with the live deployment here:  
-👉 **[View My Live Portfolio Site](https://your-username.github.io/portfolio/)** *(Replace with your actual GitHub Pages link)*
-
----
-
 ## 🛠️ Technology Stack & Architecture
 
 To maximize rendering speeds and eliminate runtime dependency vulnerabilities, the site is constructed using lightweight, native web standards:
